@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
+		<meta name="build" content="188">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Попелище (робоча назва)</title>
@@ -97,9 +98,24 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":73089312,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":"index.service.worker.js"};
+(function () {          // важкі й робочі файли кожної збірки мають свою адресу
+	const get = window.fetch.bind(window);
+	window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(wasm|pck)$/.test(u) ? u + '?v=188' : u, o);
+	if (window.AudioWorklet) {
+		const add = AudioWorklet.prototype.addModule;
+		AudioWorklet.prototype.addModule = function (u, o) { return add.call(this, /worklet\.js$/.test(u) ? u + '?v=188' : u, o); };
+	}
+	window.helper = !('serviceWorker' in navigator) ? Promise.resolve() : Promise.race([
+		navigator.serviceWorker.register('index.service.worker.js').then(() => navigator.serviceWorker.controller
+			|| new Promise((ok) => navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }))),
+		new Promise((ok) => setTimeout(ok, 2500)),          // без помічника гра теж іде, лише не лягає на телефон
+	]).catch(() => null);
+}());
+		</script>
+		<script src="index.js?v=188"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":73098512,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -180,7 +196,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		window.helper.then(() => engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -190,8 +206,9 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		})).then(() => {
 			setStatusMode('hidden');
+			['index.js', 'index.audio.worklet.js', 'page'].forEach((n) => fetch(n + '?v=188').catch(() => null));          // решта збірки теж лягає на телефон
 		}, displayFailureNotice);
 	}
 }());
