@@ -2,7 +2,7 @@
 // є відбиток вмісту: незмінене береться з телефона, качається лише нове. Сторінка завжди спершу з мережі.
 // Стара версія лишається на телефоні, доки нова не завантажиться вся: обірваний зв'язок не лишає без гри.
 const CACHE = 'popelyshche';
-const EXTRA = ['index.icon.png', 'index.apple-touch-icon.png', 'index.png', 'index.manifest.json', 'index.offline.html'];
+const EXTRA = ['index.icon.png', 'index.apple-touch-icon.png', 'index.png', 'index.en.png', 'index.manifest.json', 'index.manifest.en.json', 'index.offline.html'];
 
 const at = (n) => new URL(n, self.registration.scope).href;
 const page = (v) => at('page?v=' + v);
@@ -20,17 +20,17 @@ self.addEventListener('activate', (e) => {
 		.then(() => self.clients.claim()));
 });
 
-async function files(r, u) {          // адреси всіх файлів збірки, чия це сторінка
+async function files(r, u) {          // адреси всіх файлів збірки, чия це сторінка; «a|b» — однакове кількома мовами, досить будь-якого
 	const m = (await r.clone().text()).match(/name="files" content='([^']+)'/);
 	const v = new URL(u).searchParams.get('v');
-	return (m ? JSON.parse(m[1]) : ['index.wasm', 'index.pck', 'index.js', 'index.audio.worklet.js'].map((n) => n + '?v=' + v)).map(at);
+	return (m ? JSON.parse(m[1]) : ['index.wasm', 'index.pck', 'index.js', 'index.audio.worklet.js'].map((n) => n + '?v=' + v)).map((n) => n.split('|').map(at));
 }
 
 async function pages(c) {          // збережені збірки, новіші спершу: [адреса сторінки, її файли, чи всі на телефоні]
 	const keys = (await c.keys()).map((r) => r.url), have = new Set(keys), out = [];
 	for (const u of keys.filter(isPage).reverse()) {
 		const l = await files(await c.match(u), u);
-		out.push([u, l, l.every((f) => have.has(f))]);
+		out.push([u, l, l.every((f) => f.some((x) => have.has(x)))]);
 	}
 	return out;
 }
@@ -39,7 +39,7 @@ async function tidy(c) {          // найновіша ціла збірка н
 	const all = await pages(c), i = all.findIndex((p) => p[2]);
 	if (i < 0) return;
 	const keep = new Set(EXTRA.map(at));
-	for (const p of all.slice(0, i + 1)) [p[0], ...p[1]].forEach((u) => keep.add(u));
+	for (const p of all.slice(0, i + 1)) [p[0], ...p[1].flat()].forEach((u) => keep.add(u));
 	for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
 }
 
