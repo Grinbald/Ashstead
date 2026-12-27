@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="193">
+		<meta name="build" content="194">
+		<meta name="files" content='["index.js?v=4e08904b1b","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-1432193347.pck","start-look-7d062b7e40.pck","start-sound-228445e034.pck","cave-533bda6427.pck","foes-32293ef417.pck","hero-2981f32916.pck","items-73acf7638d.pck","levels-8a38287ac6.pck","music-8460002f2f.pck","places-b3cf366813.pck","runs-ff82fa06f4.pck","sfx-302768d494.pck","ui-5a7d7b1c12.pck","world-7e0de9fc91.pck"]'>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Попелище (робоча назва)</title>
@@ -99,23 +100,75 @@ body {
 		</div>
 
 		<script>
-(function () {          // важкі й робочі файли кожної збірки мають свою адресу
+// Гра частинами (v194, tools/web/pack.py). FIRST потрібне до меню; MORE докачується, поки гравець у меню, а якщо воно вже на телефоні
+// чи бракує дрібниці, то теж береться одразу. scripts/parts.gd підключає частини в грі.
+(function () {
+	const FIXED = {"index.js":"index.js?v=4e08904b1b","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-7d062b7e40.pck",4062656],["start-sound-228445e034.pck",819808]], MORE = [["cave-533bda6427.pck",775872],["foes-32293ef417.pck",4385600],["hero-2981f32916.pck",30668512],["items-73acf7638d.pck",1049504],["levels-8a38287ac6.pck",1954464],["music-8460002f2f.pck",4105056],["places-b3cf366813.pck",7080416],["runs-ff82fa06f4.pck",130848],["sfx-302768d494.pck",9704480],["ui-5a7d7b1c12.pck",1007456],["world-7e0de9fc91.pck",9494848]], SMALL = 6e6;
 	const get = window.fetch.bind(window);
-	window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(wasm|pck)$/.test(u) ? u + '?v=193' : u, o);
+	window.fetch = (u, o) => get(typeof u === 'string' && FIXED[u] ? FIXED[u] : u, o);
 	if (window.AudioWorklet) {
 		const add = AudioWorklet.prototype.addModule;
-		AudioWorklet.prototype.addModule = function (u, o) { return add.call(this, /worklet\.js$/.test(u) ? u + '?v=193' : u, o); };
+		AudioWorklet.prototype.addModule = function (u, o) { return add.call(this, FIXED[u] || u, o); };
 	}
-	window.helper = !('serviceWorker' in navigator) ? Promise.resolve() : Promise.race([
+	const helper = !('serviceWorker' in navigator) ? Promise.resolve() : Promise.race([
 		navigator.serviceWorker.register('index.service.worker.js').then(() => navigator.serviceWorker.controller
 			|| new Promise((ok) => navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }))),
 		new Promise((ok) => setTimeout(ok, 2500)),          // без помічника гра теж іде, лише не лягає на телефон
 	]).catch(() => null);
+	const kept = (n) => (window.caches ? caches.match(new URL(n, location.href).href).then((r) => !!r) : Promise.resolve(false)).catch(() => false);
+	const P = window.parts = { left: 0, total: 0, got: 0, wait: false };
+	let later = MORE;
+
+	P.before = async function (engine) {
+		await helper;
+		const have = await Promise.all(MORE.map((x) => kept(x[0])));
+		const lack = MORE.reduce((s, x, i) => s + (have[i] ? 0 : x[1]), 0);
+		const now = FIRST.concat(lack < SMALL ? MORE : []);
+		later = lack < SMALL ? [] : MORE;
+		P.left = later.length;
+		P.total = later.reduce((s, x) => s + x[1], 0);
+		const one = engine.preloadFile.bind(engine);          // startGame чекає на головний файл, а разом із ним і на решту
+		engine.preloadFile = (f, p) => Promise.all([one(f, p)].concat(now.map((x) => one(x[0], '/' + x[0]))));
+	};
+
+	async function load(x) {
+		const before = P.got;
+		for (let k = 0; ; k++) {
+			try {
+				const r = await get(x[0]);
+				if (!r.ok) throw new Error(String(r.status));
+				const out = new Uint8Array(x[1]), from = r.body.getReader();
+				let at = 0;
+				for (;;) {
+					const q = await from.read();
+					if (q.done) break;
+					out.set(q.value, at);
+					at += q.value.length;
+					P.got = before + at;
+					P.wait = false;
+				}
+				if (at !== x[1]) throw new Error('short');
+				return out;
+			} catch (e) {          // зв'язок обірвався: пробуємо ще, доки не вийде
+				P.got = before;
+				P.wait = true;
+				await new Promise((ok) => setTimeout(ok, Math.min(1000 * (k + 1), 8000)));
+			}
+		}
+	}
+
+	P.after = async function (engine) {
+		for (const x of later) {
+			engine.copyToFS('/' + x[0], (await load(x)).buffer);
+			P.left--;
+		}
+		['index.js', 'index.audio.worklet.js', 'page?v=194'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
+	};
 }());
 		</script>
-		<script src="index.js?v=193"></script>
+		<script src="index.js?v=4e08904b1b"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":82755872,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-1432193347.pck","experimentalVK":true,"fileSizes":{"code-1432193347.pck":4428928,"start-look-7d062b7e40.pck":4062656,"start-sound-228445e034.pck":819808,"cave-533bda6427.pck":775872,"foes-32293ef417.pck":4385600,"hero-2981f32916.pck":30668512,"items-73acf7638d.pck":1049504,"levels-8a38287ac6.pck":1954464,"music-8460002f2f.pck":4105056,"places-b3cf366813.pck":7080416,"runs-ff82fa06f4.pck":130848,"sfx-302768d494.pck":9704480,"ui-5a7d7b1c12.pck":1007456,"world-7e0de9fc91.pck":9494848,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -196,7 +249,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		window.helper.then(() => engine.startGame({
+		window.parts.before(engine).then(() => engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -208,7 +261,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		})).then(() => {
 			setStatusMode('hidden');
-			['index.js', 'index.audio.worklet.js', 'page'].forEach((n) => fetch(n + '?v=193').catch(() => null));          // решта збірки теж лягає на телефон
+			window.parts.after(engine);
 		}, displayFailureNotice);
 	}
 }());

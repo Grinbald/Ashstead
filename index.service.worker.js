@@ -1,14 +1,13 @@
-// Гра без мережі (v188). Важкі файли (index.wasm, index.pck) мають у адресі номер збірки (?v=…), тож беруться з телефона
-// одразу, без перекачування. Сторінка завжди спершу з мережі: нова версія приходить без зайвого перезавантаження.
+// Гра без мережі (v188, частинами з v194). Сторінка несе перелік своїх файлів (<meta name="files">), і в назві чи адресі кожного
+// є відбиток вмісту: незмінене береться з телефона, качається лише нове. Сторінка завжди спершу з мережі.
 // Стара версія лишається на телефоні, доки нова не завантажиться вся: обірваний зв'язок не лишає без гри.
-const V = '193';
 const CACHE = 'popelyshche';
-const DATA = ['index.wasm', 'index.pck'];
-const SMALL = ['index.js', 'index.audio.worklet.js'];
 const EXTRA = ['index.icon.png', 'index.apple-touch-icon.png', 'index.png', 'index.manifest.json', 'index.offline.html'];
 
 const at = (n) => new URL(n, self.registration.scope).href;
 const page = (v) => at('page?v=' + v);
+const isPage = (u) => new URL(u).pathname.endsWith('/page');
+const isPart = (u) => /-[0-9a-f]{10}\.pck$/.test(u.pathname);
 
 self.addEventListener('install', (e) => {
 	self.skipWaiting();
@@ -21,49 +20,58 @@ self.addEventListener('activate', (e) => {
 		.then(() => self.clients.claim()));
 });
 
-async function whole(c, v) {          // чи є на телефоні вся збірка v
-	const got = await Promise.all(DATA.concat(SMALL).map((n) => c.match(at(n + '?v=' + v))));
-	return got.every((r) => r) && !!(await c.match(page(v)));
+async function files(r, u) {          // адреси всіх файлів збірки, чия це сторінка
+	const m = (await r.clone().text()).match(/name="files" content='([^']+)'/);
+	const v = new URL(u).searchParams.get('v');
+	return (m ? JSON.parse(m[1]) : ['index.wasm', 'index.pck', 'index.js', 'index.audio.worklet.js'].map((n) => n + '?v=' + v)).map(at);
 }
 
-async function tidy(c, v) {          // збірка v уся на місці: старші більше не потрібні
-	if (!(await whole(c, v))) return;
-	for (const r of await c.keys()) {
-		const o = new URL(r.url).searchParams.get('v');
-		if (o && o !== v) await c.delete(r);
+async function pages(c) {          // збережені збірки, новіші спершу: [адреса сторінки, її файли, чи всі на телефоні]
+	const keys = (await c.keys()).map((r) => r.url), have = new Set(keys), out = [];
+	for (const u of keys.filter(isPage).reverse()) {
+		const l = await files(await c.match(u), u);
+		out.push([u, l, l.every((f) => have.has(f))]);
 	}
+	return out;
 }
 
-async function latest(c) {
-	const vs = (await c.keys()).filter((r) => new URL(r.url).pathname.endsWith('/page')).map((r) => new URL(r.url).searchParams.get('v'));
-	for (const v of vs.reverse()) if (await whole(c, v)) return v;
-	return '';
+async function tidy(c) {          // найновіша ціла збірка на місці: старше за неї більше не потрібне
+	const all = await pages(c), i = all.findIndex((p) => p[2]);
+	if (i < 0) return;
+	const keep = new Set(EXTRA.map(at));
+	for (const p of all.slice(0, i + 1)) [p[0], ...p[1]].forEach((u) => keep.add(u));
+	for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
 }
 
 async function openPage(req) {
 	const c = await caches.open(CACHE);
-	const have = await latest(c);
+	const have = ((await pages(c)).find((p) => p[2]) || [''])[0];
 	const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async (r) => {
 		if (r.ok) {
-			const t = await r.clone().text();
-			const m = t.match(/name="build" content="([^"]+)"/);
-			if (m) await c.put(page(m[1]), r.clone());
+			const m = (await r.clone().text()).match(/name="build" content="([^"]+)"/);
+			if (m) {
+				await c.delete(page(m[1]));          // щоб остання відкрита збірка стояла в кінці
+				await c.put(page(m[1]), r.clone());
+			}
 		}
 		return r;
 	});
 	if (!have) return net.catch(async () => (await c.match(at('index.offline.html'))) || Response.error());
-	const saved = () => c.match(page(have));
-	const slow = new Promise((ok) => setTimeout(ok, 4000)).then(saved);
+	const saved = () => c.match(have);
+	const slow = new Promise((ok) => setTimeout(ok, 4000)).then(saved).then((r) => r || net);
 	return Promise.race([net.then((r) => (r.ok ? r : saved())).catch(saved), slow]);
 }
 
 async function openFile(e) {
 	const c = await caches.open(CACHE);
 	const had = await c.match(e.request.url);
-	if (had) return had;
-	const r = new URL(e.request.url).pathname.endsWith('/page') ? await fetch(at(''), { cache: 'no-cache' }) : await fetch(e.request);
+	if (had) {
+		if (isPage(e.request.url)) e.waitUntil(tidy(c).catch(() => null));
+		return had;
+	}
+	const r = isPage(e.request.url) ? await fetch(at(''), { cache: 'no-cache' }) : await fetch(e.request);
 	if (r.ok && r.status === 200) {
-		e.waitUntil(c.put(e.request.url, r.clone()).then(() => tidy(c, new URL(e.request.url).searchParams.get('v'))).catch(() => null));
+		e.waitUntil(c.put(e.request.url, r.clone()).then(() => tidy(c)).catch(() => null));
 	}
 	return r;
 }
@@ -74,7 +82,7 @@ self.addEventListener('fetch', (e) => {
 	if (!u.href.startsWith(self.registration.scope)) return;
 	if (e.request.mode === 'navigate') {
 		e.respondWith(openPage(e.request));
-	} else if (u.searchParams.has('v')) {
+	} else if (u.searchParams.has('v') || isPart(u)) {
 		e.respondWith(openFile(e));
 	} else if (EXTRA.some((n) => u.pathname.endsWith('/' + n))) {
 		e.respondWith(fetch(e.request).catch(() => caches.match(e.request.url).then((r) => r || Response.error())));
