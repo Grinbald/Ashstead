@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="211">
-		<meta name="files" content='["index.js?v=795bf785c7","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-0b49562a9a.pck|code-en-f28ba43dc5.pck","start-look-8a4764f822.pck","start-sound-228445e034.pck","cave-533bda6427.pck","foes-1efc409046.pck","hero-96b0b35d33.pck","items-35c8b96698.pck","levels-8c0e09ff9f.pck","music-8460002f2f.pck","places-340d855b42.pck","runs-ff82fa06f4.pck","sfx-302768d494.pck","ui-16b7ff9af7.pck","world-95c74008ad.pck"]'>
+		<meta name="build" content="212">
+		<meta name="files" content='["index.js?v=795bf785c7","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-f6b4ffa9d6.pck|code-en-c0b9588fc1.pck","start-look-8a4764f822.pck","start-sound-228445e034.pck","cave-533bda6427.pck","foes-1efc409046.pck","hero-96b0b35d33.pck","items-35c8b96698.pck","levels-8c0e09ff9f.pck","music-8460002f2f.pck","places-340d855b42.pck","runs-ff82fa06f4.pck","sfx-302768d494.pck","ui-16b7ff9af7.pck","world-95c74008ad.pck"]'>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Ashstead · Попелище</title>
@@ -105,7 +105,7 @@ body {
 (function () {
 	const FIXED = {"index.js":"index.js?v=795bf785c7","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-8a4764f822.pck",4849920],["start-sound-228445e034.pck",819808]], MORE = [["cave-533bda6427.pck",775872],["foes-1efc409046.pck",4471616],["hero-96b0b35d33.pck",34955936],["items-35c8b96698.pck",1297120],["levels-8c0e09ff9f.pck",2888256],["music-8460002f2f.pck",4105056],["places-340d855b42.pck",12478592],["runs-ff82fa06f4.pck",130848],["sfx-302768d494.pck",9704480],["ui-16b7ff9af7.pck",1041536],["world-95c74008ad.pck",13541696]], SMALL = 6e6;
 	// Мови (v199): код і написи кожної — своя частина. Вибір гравця (scripts/lang.gd), а без нього перша мова телефона, яку гра знає; інакше англійська.
-	const CODE = {"uk":["code-0b49562a9a.pck",5775808],"en":["code-en-f28ba43dc5.pck",10515552]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
+	const CODE = {"uk":["code-f6b4ffa9d6.pck",5773088],"en":["code-en-c0b9588fc1.pck",10516288]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
 	const get = window.fetch.bind(window);
 	window.fetch = (u, o) => get(typeof u === 'string' && FIXED[u] ? FIXED[u] : u, o);
 	if (window.AudioWorklet) {
@@ -188,13 +188,13 @@ body {
 			engine.copyToFS('/' + x[0], (await load(x)).buffer);
 			P.left--;
 		}
-		['index.js', 'index.audio.worklet.js', 'page?v=211'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
+		['index.js', 'index.audio.worklet.js', 'page?v=212'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
 	};
 }());
 		</script>
 		<script src="index.js?v=795bf785c7"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-0b49562a9a.pck","experimentalVK":true,"fileSizes":{"code-0b49562a9a.pck":5775808,"code-en-f28ba43dc5.pck":10515552,"start-look-8a4764f822.pck":4849920,"start-sound-228445e034.pck":819808,"cave-533bda6427.pck":775872,"foes-1efc409046.pck":4471616,"hero-96b0b35d33.pck":34955936,"items-35c8b96698.pck":1297120,"levels-8c0e09ff9f.pck":2888256,"music-8460002f2f.pck":4105056,"places-340d855b42.pck":12478592,"runs-ff82fa06f4.pck":130848,"sfx-302768d494.pck":9704480,"ui-16b7ff9af7.pck":1041536,"world-95c74008ad.pck":13541696,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-f6b4ffa9d6.pck","experimentalVK":true,"fileSizes":{"code-f6b4ffa9d6.pck":5773088,"code-en-c0b9588fc1.pck":10516288,"start-look-8a4764f822.pck":4849920,"start-sound-228445e034.pck":819808,"cave-533bda6427.pck":775872,"foes-1efc409046.pck":4471616,"hero-96b0b35d33.pck":34955936,"items-35c8b96698.pck":1297120,"levels-8c0e09ff9f.pck":2888256,"music-8460002f2f.pck":4105056,"places-340d855b42.pck":12478592,"runs-ff82fa06f4.pck":130848,"sfx-302768d494.pck":9704480,"ui-16b7ff9af7.pck":1041536,"world-95c74008ad.pck":13541696,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
