@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="190">
+		<meta name="build" content="191">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Попелище (робоча назва)</title>
@@ -101,10 +101,10 @@ body {
 		<script>
 (function () {          // важкі й робочі файли кожної збірки мають свою адресу
 	const get = window.fetch.bind(window);
-	window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(wasm|pck)$/.test(u) ? u + '?v=190' : u, o);
+	window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(wasm|pck)$/.test(u) ? u + '?v=191' : u, o);
 	if (window.AudioWorklet) {
 		const add = AudioWorklet.prototype.addModule;
-		AudioWorklet.prototype.addModule = function (u, o) { return add.call(this, /worklet\.js$/.test(u) ? u + '?v=190' : u, o); };
+		AudioWorklet.prototype.addModule = function (u, o) { return add.call(this, /worklet\.js$/.test(u) ? u + '?v=191' : u, o); };
 	}
 	window.helper = !('serviceWorker' in navigator) ? Promise.resolve() : Promise.race([
 		navigator.serviceWorker.register('index.service.worker.js').then(() => navigator.serviceWorker.controller
@@ -113,9 +113,9 @@ body {
 	]).catch(() => null);
 }());
 		</script>
-		<script src="index.js?v=190"></script>
+		<script src="index.js?v=191"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":75596096,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":82717040,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -208,7 +208,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		})).then(() => {
 			setStatusMode('hidden');
-			['index.js', 'index.audio.worklet.js', 'page'].forEach((n) => fetch(n + '?v=190').catch(() => null));          // решта збірки теж лягає на телефон
+			['index.js', 'index.audio.worklet.js', 'page'].forEach((n) => fetch(n + '?v=191').catch(() => null));          // решта збірки теж лягає на телефон
 		}, displayFailureNotice);
 	}
 }());
