@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="343">
-		<meta name="files" content='["index.js?v=10aea28d1e","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-e5e7412b64.pck|code-en-c90dc9cbc0.pck","start-look-2a87663898.pck","start-sound-382a418a15.pck","cave-d32ea40058.pck","foes-0082c8a936.pck","friends-16222a6df8.pck","hero-6939bb3d95.pck","items-9bc091f0e7.pck","levels-73d88a9cb6.pck","music-8460002f2f.pck","places-a65124c044.pck","runs-baf63e5ff6.pck","sfx-f6c5bbd1fc.pck","ui-661364f7fa.pck","world-a1676745d3.pck","swap-en-2b0a2c8947.pck|code-e5e7412b64.pck"]'>
+		<meta name="build" content="344">
+		<meta name="files" content='["index.js?v=10aea28d1e","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-3561b448c3.pck|code-en-cdd0b379d0.pck","start-look-2a87663898.pck","start-sound-382a418a15.pck","cave-d32ea40058.pck","foes-0082c8a936.pck","friends-16222a6df8.pck","hero-1d8199a14e.pck","items-9bc091f0e7.pck","levels-73d88a9cb6.pck","music-8460002f2f.pck","places-a65124c044.pck","runs-baf63e5ff6.pck","sfx-f6c5bbd1fc.pck","ui-661364f7fa.pck","world-a1676745d3.pck","swap-en-2b0a2c8947.pck|code-3561b448c3.pck"]'>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Ashstead · Попелище</title>
@@ -103,10 +103,10 @@ body {
 // Гра частинами (v194, tools/web/pack.py). FIRST потрібне до меню; MORE докачується, поки гравець у меню, а якщо воно вже на телефоні
 // чи бракує дрібниці, то теж береться одразу. scripts/parts.gd підключає частини в грі.
 (function () {
-	const FIXED = {"index.js":"index.js?v=10aea28d1e","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-2a87663898.pck",4053056],["start-sound-382a418a15.pck",842400]], ALL = [["cave-d32ea40058.pck",927488],["foes-0082c8a936.pck",14570240],["friends-16222a6df8.pck",65600],["hero-6939bb3d95.pck",69572192],["items-9bc091f0e7.pck",3300640],["levels-73d88a9cb6.pck",3714432],["music-8460002f2f.pck",4105056],["places-a65124c044.pck",14765280],["runs-baf63e5ff6.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-661364f7fa.pck",4755552],["world-a1676745d3.pck",39359680],["swap-en-2b0a2c8947.pck",7943552]].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-')),          // картини місць першими: на них чекає меню (v247)
+	const FIXED = {"index.js":"index.js?v=10aea28d1e","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-2a87663898.pck",4053056],["start-sound-382a418a15.pck",842400]], ALL = [["cave-d32ea40058.pck",927488],["foes-0082c8a936.pck",14570240],["friends-16222a6df8.pck",65600],["hero-1d8199a14e.pck",69559520],["items-9bc091f0e7.pck",3300640],["levels-73d88a9cb6.pck",3714432],["music-8460002f2f.pck",4105056],["places-a65124c044.pck",14765280],["runs-baf63e5ff6.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-661364f7fa.pck",4755552],["world-a1676745d3.pck",39359680],["swap-en-2b0a2c8947.pck",7943552]].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-')),          // картини місць першими: на них чекає меню (v247)
 		 SMALL = 6e6;
 	// Мови (v199): код і написи кожної — своя частина. Вибір гравця (scripts/lang.gd), а без нього перша мова телефона, яку гра знає; інакше англійська.
-	const CODE = {"uk":["code-e5e7412b64.pck",9814368],"en":["code-en-c90dc9cbc0.pck",11043168]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
+	const CODE = {"uk":["code-3561b448c3.pck",9811360],"en":["code-en-cdd0b379d0.pck",11043744]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
 	const get = window.fetch.bind(window);
 	window.fetch = (u, o) => get(typeof u === 'string' && FIXED[u] ? FIXED[u] : u, o);
 	if (window.AudioWorklet) {
@@ -329,13 +329,13 @@ body {
 		}
 		for (const x of early) await move(x, true).catch(() => null);
 		if (ok) weed().catch(() => null);
-		['index.js', 'index.audio.worklet.js', 'page?v=343'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
+		['index.js', 'index.audio.worklet.js', 'page?v=344'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
 	};
 }());
 		</script>
 		<script src="index.js?v=10aea28d1e"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-e5e7412b64.pck","experimentalVK":true,"fileSizes":{"code-e5e7412b64.pck":9814368,"code-en-c90dc9cbc0.pck":11043168,"start-look-2a87663898.pck":4053056,"start-sound-382a418a15.pck":842400,"cave-d32ea40058.pck":927488,"foes-0082c8a936.pck":14570240,"friends-16222a6df8.pck":65600,"hero-6939bb3d95.pck":69572192,"items-9bc091f0e7.pck":3300640,"levels-73d88a9cb6.pck":3714432,"music-8460002f2f.pck":4105056,"places-a65124c044.pck":14765280,"runs-baf63e5ff6.pck":597408,"sfx-f6c5bbd1fc.pck":15001088,"ui-661364f7fa.pck":4755552,"world-a1676745d3.pck":39359680,"swap-en-2b0a2c8947.pck":7943552,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-3561b448c3.pck","experimentalVK":true,"fileSizes":{"code-3561b448c3.pck":9811360,"code-en-cdd0b379d0.pck":11043744,"start-look-2a87663898.pck":4053056,"start-sound-382a418a15.pck":842400,"cave-d32ea40058.pck":927488,"foes-0082c8a936.pck":14570240,"friends-16222a6df8.pck":65600,"hero-1d8199a14e.pck":69559520,"items-9bc091f0e7.pck":3300640,"levels-73d88a9cb6.pck":3714432,"music-8460002f2f.pck":4105056,"places-a65124c044.pck":14765280,"runs-baf63e5ff6.pck":597408,"sfx-f6c5bbd1fc.pck":15001088,"ui-661364f7fa.pck":4755552,"world-a1676745d3.pck":39359680,"swap-en-2b0a2c8947.pck":7943552,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
