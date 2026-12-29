@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="335">
-		<meta name="files" content='["index.js?v=7f9e4ad846","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-2f332ac52f.pck|code-en-e2eddb1cc9.pck","start-look-2a87663898.pck","start-sound-382a418a15.pck","cave-d32ea40058.pck","foes-0082c8a936.pck","friends-16222a6df8.pck","hero-6939bb3d95.pck","items-9bc091f0e7.pck","levels-73d88a9cb6.pck","music-8460002f2f.pck","places-dec07047bc.pck","runs-baf63e5ff6.pck","sfx-f6c5bbd1fc.pck","ui-661364f7fa.pck","world-fbd9631702.pck","swap-en-2b0a2c8947.pck|code-2f332ac52f.pck"]'>
+		<meta name="build" content="336">
+		<meta name="files" content='["index.js?v=10aea28d1e","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-c3da8b1d6d.pck|code-en-18e564cc60.pck","start-look-2a87663898.pck","start-sound-382a418a15.pck","cave-d32ea40058.pck","foes-0082c8a936.pck","friends-16222a6df8.pck","hero-6939bb3d95.pck","items-9bc091f0e7.pck","levels-73d88a9cb6.pck","music-8460002f2f.pck","places-dec07047bc.pck","runs-baf63e5ff6.pck","sfx-f6c5bbd1fc.pck","ui-661364f7fa.pck","world-a1676745d3.pck","swap-en-2b0a2c8947.pck|code-c3da8b1d6d.pck"]'>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Ashstead · Попелище</title>
@@ -103,10 +103,10 @@ body {
 // Гра частинами (v194, tools/web/pack.py). FIRST потрібне до меню; MORE докачується, поки гравець у меню, а якщо воно вже на телефоні
 // чи бракує дрібниці, то теж береться одразу. scripts/parts.gd підключає частини в грі.
 (function () {
-	const FIXED = {"index.js":"index.js?v=7f9e4ad846","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-2a87663898.pck",4053056],["start-sound-382a418a15.pck",842400]], ALL = [["cave-d32ea40058.pck",927488],["foes-0082c8a936.pck",14570240],["friends-16222a6df8.pck",65600],["hero-6939bb3d95.pck",69572192],["items-9bc091f0e7.pck",3300640],["levels-73d88a9cb6.pck",3714432],["music-8460002f2f.pck",4105056],["places-dec07047bc.pck",14694912],["runs-baf63e5ff6.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-661364f7fa.pck",4755552],["world-fbd9631702.pck",39359680],["swap-en-2b0a2c8947.pck",7943552]].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-')),          // картини місць першими: на них чекає меню (v247)
+	const FIXED = {"index.js":"index.js?v=10aea28d1e","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-2a87663898.pck",4053056],["start-sound-382a418a15.pck",842400]], ALL = [["cave-d32ea40058.pck",927488],["foes-0082c8a936.pck",14570240],["friends-16222a6df8.pck",65600],["hero-6939bb3d95.pck",69572192],["items-9bc091f0e7.pck",3300640],["levels-73d88a9cb6.pck",3714432],["music-8460002f2f.pck",4105056],["places-dec07047bc.pck",14694912],["runs-baf63e5ff6.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-661364f7fa.pck",4755552],["world-a1676745d3.pck",39359680],["swap-en-2b0a2c8947.pck",7943552]].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-')),          // картини місць першими: на них чекає меню (v247)
 		 SMALL = 6e6;
 	// Мови (v199): код і написи кожної — своя частина. Вибір гравця (scripts/lang.gd), а без нього перша мова телефона, яку гра знає; інакше англійська.
-	const CODE = {"uk":["code-2f332ac52f.pck",9796704],"en":["code-en-e2eddb1cc9.pck",11029184]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
+	const CODE = {"uk":["code-c3da8b1d6d.pck",9802464],"en":["code-en-18e564cc60.pck",11031264]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
 	const get = window.fetch.bind(window);
 	window.fetch = (u, o) => get(typeof u === 'string' && FIXED[u] ? FIXED[u] : u, o);
 	if (window.AudioWorklet) {
@@ -120,7 +120,7 @@ body {
 	]).catch(() => null);
 	const kept = (n) => (window.caches ? caches.match(new URL(n, location.href).href).then((r) => !!r) : Promise.resolve(false)).catch(() => false);
 	const P = window.parts = { left: 0, total: 0, got: 0, wait: false };
-	let later = [];
+	let later = [], early = [];
 	P.langs = Object.keys(CODE).length > 1 ? Object.keys(CODE).join(' ') : null;
 	P.chosen = () => { try { const c = localStorage.getItem(KEY) || ''; return CODE[c] ? c : ''; } catch (e) { return ''; } };
 	P.phone = () => (navigator.languages || [navigator.language || '']).map((l) => l.split('-')[0].toLowerCase()).find((l) => CODE[l]) || 'en';
@@ -191,6 +191,7 @@ body {
 		const lack = MORE.reduce((s, x, i) => s + (have[i] ? 0 : x[1]), 0);
 		const now = FIRST.concat(MORE.filter((x, i) => lack < SMALL || (have[i] && x[0].startsWith('places-'))));          // є на телефоні: меню відкриється одразу там, де герой
 		later = MORE.filter((x) => !now.includes(x));
+		early = MORE.filter((x) => now.includes(x));
 		P.left = later.length;
 		P.total = later.reduce((s, x) => s + x[1], 0);
 		const one = engine.preloadFile.bind(engine);          // startGame чекає на головний файл, а разом із ним і на решту
@@ -223,18 +224,118 @@ body {
 		}
 	}
 
+	// Частини на диску телефона, а не в пам'яті (v336): 180 МБ у пам'яті сторінки давили iPhone до кількох кадрів на секунду.
+	// Частина лежить у IndexedDB як Blob, тобто файлом; рушій читає її шматками (lazy, copy_to_fs у pack.py). Не вийшло — частина в пам'яті, як раніше.
+	const BLOCK = 262144, ROOM = 48, blocks = new Map(), disk = {};
+	P.reads = 0;
+	const ask = (q) => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+	let base = null;
+	const db = () => base || (base = new Promise((ok, no) => {
+		const q = indexedDB.open('popelyshche.parts', 1);
+		q.onupgradeneeded = () => q.result.createObjectStore('p');
+		q.onsuccess = () => ok(q.result);
+		q.onerror = q.onblocked = () => no(q.error);
+	}));
+	const store = async (mode) => (await db()).transaction('p', mode).objectStore('p');
+	function grab(src, from, to, url) {          // синхронно: рушій чекає байти тут і зараз
+		const x = new XMLHttpRequest();
+		x.open('GET', url, false);
+		x.overrideMimeType('text/plain; charset=x-user-defined');
+		if (!src) x.setRequestHeader('Range', 'bytes=' + from + '-' + (to - 1));
+		x.send();
+		const s = x.responseText, n = to - from;
+		if (s.length !== n) throw new Error('part ' + from);
+		const out = new Uint8Array(n);
+		for (let i = 0; i < n; i++) out[i] = s.charCodeAt(i);
+		return out;
+	}
+	function piece(name, from, to) {
+		P.reads++;
+		const u = URL.createObjectURL(disk[name].slice(from, to));
+		try { return grab(true, from, to, u); } catch (e) {          // Safari забув файл (сторінка довго спала): той самий шматок із сайту
+			return grab(false, from, to, new URL(name, location.href).href);
+		} finally { URL.revokeObjectURL(u); }
+	}
+	function read(name, size, buffer, offset, length, position) {
+		const n = Math.min(size - position, length);
+		if (n <= 0) return 0;
+		for (let done = 0; done < n;) {
+			const at = position + done, k = Math.floor(at / BLOCK), key = name + k, i = at - k * BLOCK;
+			if (i === 0 && n - done >= BLOCK * 2) {          // велике читається одразу, повз запас
+				const len = Math.floor((n - done) / BLOCK) * BLOCK;
+				buffer.set(piece(name, at, at + len), offset + done);
+				done += len;
+				continue;
+			}
+			let b = blocks.get(key);
+			if (b) blocks.delete(key);
+			else b = piece(name, k * BLOCK, Math.min(size, (k + 1) * BLOCK));
+			blocks.set(key, b);
+			if (blocks.size > ROOM) blocks.delete(blocks.keys().next().value);
+			const len = Math.min(b.length - i, n - done);
+			buffer.set(b.subarray(i, i + len), offset + done);
+			done += len;
+		}
+		return n;
+	}
+	const lazy = (x) => ({ lazy: x[1], read: (b, o, l, p) => read(x[0], x[1], b, o, l, p) });
+	async function shelf(x) {          // файл, якщо він уже на диску
+		const b = await ask((await store('readonly')).get(x[0]));
+		if (!b || b.size !== x[1]) return false;
+		disk[x[0]] = b;
+		return true;
+	}
+	async function put(x, bytes) {          // покласти, взяти назад і звірити краї, середину теж
+		const s = await store('readwrite');
+		await new Promise((ok, no) => {
+			s.put(new Blob([bytes]), x[0]);
+			s.transaction.oncomplete = ok;
+			s.transaction.onerror = s.transaction.onabort = () => no(s.transaction.error);
+		});
+		if (!await shelf(x)) throw new Error('disk');
+		for (const at of [0, x[1] >> 1, Math.max(0, x[1] - 64)]) {
+			const b = piece(x[0], at, Math.min(x[1], at + 64));
+			if (b.some((v, i) => v !== bytes[at + i])) { delete disk[x[0]]; throw new Error('disk'); }
+		}
+	}
+	async function weed() {          // частини колишніх версій
+		const keep = new Set(FIRST.concat(ALL).map((x) => x[0]));
+		const all = await ask((await store('readonly')).getAllKeys());
+		const s = await store('readwrite');
+		for (const k of all) if (!keep.has(k)) s.delete(k);
+	}
+	document.addEventListener('visibilitychange', () => {          // після сну беремо файли наново
+		if (!document.hidden) Object.keys(disk).forEach((n) => shelf([n, disk[n].size]).catch(() => null));
+	});
+
 	P.after = async function (engine) {
+		let ok = !!window.indexedDB;
+		await db().catch(() => { ok = false; });
+		const move = async (x, had) => {          // had: частина вже в грі й у пам'яті, лишилося її звідти прибрати
+			const path = '/' + x[0];
+			if (ok && await kept(x[0]) && await shelf(x).catch(() => false)) {
+				try { piece(x[0], 0, 4); engine.copyToFS(path, lazy(x)); return; } catch (e) { delete disk[x[0]]; }
+			}
+			if (had && !ok) return;
+			const out = await load(x);
+			if (ok) {
+				try { await put(x, out); engine.copyToFS(path, lazy(x)); return; } catch (e) { ok = false; }          // місця нема чи браузер не дає: далі по-старому
+			}
+			if (!had) engine.copyToFS(path, out.buffer);
+		};
 		for (const x of later) {
-			engine.copyToFS('/' + x[0], (await load(x)).buffer);
+			await move(x, false);
 			P.left--;
 		}
-		['index.js', 'index.audio.worklet.js', 'page?v=335'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
+		for (const x of early) await move(x, true).catch(() => null);
+		if (ok) weed().catch(() => null);
+		['index.js', 'index.audio.worklet.js', 'page?v=336'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
 	};
 }());
 		</script>
-		<script src="index.js?v=7f9e4ad846"></script>
+		<script src="index.js?v=10aea28d1e"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-2f332ac52f.pck","experimentalVK":true,"fileSizes":{"code-2f332ac52f.pck":9796704,"code-en-e2eddb1cc9.pck":11029184,"start-look-2a87663898.pck":4053056,"start-sound-382a418a15.pck":842400,"cave-d32ea40058.pck":927488,"foes-0082c8a936.pck":14570240,"friends-16222a6df8.pck":65600,"hero-6939bb3d95.pck":69572192,"items-9bc091f0e7.pck":3300640,"levels-73d88a9cb6.pck":3714432,"music-8460002f2f.pck":4105056,"places-dec07047bc.pck":14694912,"runs-baf63e5ff6.pck":597408,"sfx-f6c5bbd1fc.pck":15001088,"ui-661364f7fa.pck":4755552,"world-fbd9631702.pck":39359680,"swap-en-2b0a2c8947.pck":7943552,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-c3da8b1d6d.pck","experimentalVK":true,"fileSizes":{"code-c3da8b1d6d.pck":9802464,"code-en-18e564cc60.pck":11031264,"start-look-2a87663898.pck":4053056,"start-sound-382a418a15.pck":842400,"cave-d32ea40058.pck":927488,"foes-0082c8a936.pck":14570240,"friends-16222a6df8.pck":65600,"hero-6939bb3d95.pck":69572192,"items-9bc091f0e7.pck":3300640,"levels-73d88a9cb6.pck":3714432,"music-8460002f2f.pck":4105056,"places-dec07047bc.pck":14694912,"runs-baf63e5ff6.pck":597408,"sfx-f6c5bbd1fc.pck":15001088,"ui-661364f7fa.pck":4755552,"world-a1676745d3.pck":39359680,"swap-en-2b0a2c8947.pck":7943552,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
