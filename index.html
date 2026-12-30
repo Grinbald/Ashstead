@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta name="build" content="361">
-		<meta name="files" content='["index.js?v=10aea28d1e","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-84bdd9fe71.pck|code-en-da777c4ce7.pck","start-look-8536533c70.pck","start-sound-382a418a15.pck","cave-d32ea40058.pck","foes-376f8e8e60.pck","hero-5fe43ef7d1.pck","horse-42fe731741.pck","items-266ed3f610.pck","levels-571443d428.pck","music-8460002f2f.pck","places-2850c4a182.pck","ride-e62a613600.pck","runs-b7f46bad9f.pck","sfx-f6c5bbd1fc.pck","ui-504d1c4398.pck","world-1b06416157.pck","swap-en-5182fb6485.pck|code-84bdd9fe71.pck"]'>
+		<meta name="build" content="362">
+		<meta name="files" content='["index.js?v=10aea28d1e","index.wasm?v=af4a8fc292","index.audio.worklet.js?v=c55ea38b7d","code-e931bc20d5.pck|code-en-591881cf15.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","start-look-05c9e3bd4b.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","start-sound-382a418a15.pck","cave-6d1dd05bb4.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","foes-92bffb4990.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","hero-06349b5c7e.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","horse-502211acea.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","items-ff25ad74b9.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","levels-e74d38a469.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","music-8460002f2f.pck","places-bb41b7f32f.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","ride-45b7c19be2.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","runs-72f48b61ff.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","sfx-f6c5bbd1fc.pck","ui-6e7f11560f.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","world-5e1d756dcd.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","swap-en-73ab9e8247.pck|code-e931bc20d5.pck|code-8afd54bd15.pck|code-en-589f2f95b4.pck","start-look-11d387d2e9.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","cave-d32ea40058.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","foes-bae51b2dcb.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","hero-2578219ad4.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","horse-42fe731741.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","items-eded30a5b0.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","levels-571443d428.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","places-2850c4a182.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","ride-e62a613600.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","runs-b7f46bad9f.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","ui-95b2a35a02.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","world-7fb72aa22b.pck|code-e931bc20d5.pck|code-en-591881cf15.pck","swap-en-3ffb80df77.pck|code-e931bc20d5.pck|code-en-591881cf15.pck|code-8afd54bd15.pck"]'>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Ashstead · Попелище</title>
@@ -103,10 +103,12 @@ body {
 // Гра частинами (v194, tools/web/pack.py). FIRST потрібне до меню; MORE докачується, поки гравець у меню, а якщо воно вже на телефоні
 // чи бракує дрібниці, то теж береться одразу. scripts/parts.gd підключає частини в грі.
 (function () {
-	const FIXED = {"index.js":"index.js?v=10aea28d1e","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, FIRST = [["start-look-8536533c70.pck",4095680],["start-sound-382a418a15.pck",842400]], ALL = [["cave-d32ea40058.pck",927488],["foes-376f8e8e60.pck",14365056],["hero-5fe43ef7d1.pck",69559520],["horse-42fe731741.pck",368608],["items-266ed3f610.pck",3509696],["levels-571443d428.pck",3714752],["music-8460002f2f.pck",4105056],["places-2850c4a182.pck",14762784],["ride-e62a613600.pck",5255136],["runs-b7f46bad9f.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-504d1c4398.pck",3492256],["world-1b06416157.pck",42969216],["swap-en-5182fb6485.pck",8763520]].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-')),          // картини місць першими: на них чекає меню (v247)
-		 SMALL = 6e6;
+	const FIXED = {"index.js":"index.js?v=10aea28d1e","index.wasm":"index.wasm?v=af4a8fc292","index.audio.worklet.js":"index.audio.worklet.js?v=c55ea38b7d"}, SMALL = 6e6;
+	// Стилі графіки: у кожного [що треба до меню, решта, код мовами]; однакові частини спільні. Вибір гравця — scripts/style.gd.
+	const SETS = {"new":[[["start-look-05c9e3bd4b.pck",4151648],["start-sound-382a418a15.pck",842400]],[["cave-6d1dd05bb4.pck",1147392],["foes-92bffb4990.pck",16410080],["hero-06349b5c7e.pck",76732160],["horse-502211acea.pck",437088],["items-ff25ad74b9.pck",3726208],["levels-e74d38a469.pck",3395200],["music-8460002f2f.pck",4105056],["places-bb41b7f32f.pck",13610816],["ride-45b7c19be2.pck",5000608],["runs-72f48b61ff.pck",554400],["sfx-f6c5bbd1fc.pck",15001088],["ui-6e7f11560f.pck",5018560],["world-5e1d756dcd.pck",41734336],["swap-en-73ab9e8247.pck",10836256]],{"uk":["code-e931bc20d5.pck",10632064],"en":["code-en-591881cf15.pck",11798208]}],"classic":[[["start-look-11d387d2e9.pck",4040224],["start-sound-382a418a15.pck",842400]],[["cave-d32ea40058.pck",927488],["foes-bae51b2dcb.pck",16091840],["hero-2578219ad4.pck",73895200],["horse-42fe731741.pck",368608],["items-eded30a5b0.pck",4523072],["levels-571443d428.pck",3714752],["music-8460002f2f.pck",4105056],["places-2850c4a182.pck",14762784],["ride-e62a613600.pck",5255136],["runs-b7f46bad9f.pck",597408],["sfx-f6c5bbd1fc.pck",15001088],["ui-95b2a35a02.pck",4778752],["world-7fb72aa22b.pck",42028928],["swap-en-3ffb80df77.pck",7782880]],{"uk":["code-8afd54bd15.pck",10624512],"en":["code-en-589f2f95b4.pck",11835648]}]}, WEAR = 'popelyshche.style';
+	for (const s in SETS) SETS[s][1].sort((a, b) => b[0].startsWith('places-') - a[0].startsWith('places-'));          // картини місць першими: на них чекає меню (v247)
 	// Мови (v199): код і написи кожної — своя частина. Вибір гравця (scripts/lang.gd), а без нього перша мова телефона, яку гра знає; інакше англійська.
-	const CODE = {"uk":["code-84bdd9fe71.pck",10532736],"en":["code-en-da777c4ce7.pck",11741632]}, FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
+	const CODE = SETS.new[2], FACE = {"uk": {"title": "Попелище", "turn": "Поверніть телефон боком: картинка й кнопки стануть значно більшими.", "manifest": "index.manifest.json", "splash": "index.png"}, "en": {"title": "Ashstead", "turn": "Turn your phone sideways: the picture and buttons get much bigger.", "manifest": "index.manifest.en.json", "splash": "index.en.png"}}, KEY = 'popelyshche.lang';
 	const get = window.fetch.bind(window);
 	window.fetch = (u, o) => get(typeof u === 'string' && FIXED[u] ? FIXED[u] : u, o);
 	if (window.AudioWorklet) {
@@ -126,19 +128,40 @@ body {
 	P.phone = () => (navigator.languages || [navigator.language || '']).map((l) => l.split('-')[0].toLowerCase()).find((l) => CODE[l]) || 'en';
 	P.choose = (c) => { try { if (c) localStorage.setItem(KEY, c); else localStorage.removeItem(KEY); } catch (e) {} };
 	P.restart = () => location.reload();
+	P.styles = Object.keys(SETS).length > 1 ? Object.keys(SETS).join(' ') : null;
+	P.style = 'new';
+	try { const s = localStorage.getItem(WEAR); if (SETS[s]) P.style = s; } catch (e) {}
+	P.wear = (s) => { try { localStorage.setItem(WEAR, s); } catch (e) {} };
+	const mine = (s, l) => SETS[s][1].filter((x) => !x[0].startsWith('swap-') || x[0].startsWith('swap-' + l + '-'));          // малюнки з написами: лише своєї мови
+	const code = (s, l) => SETS[s][2][l];
+	const lacks = {};          // скільки МБ іншого стилю ще нема на телефоні
+	P.style_mb = (s) => lacks[s] || 0;
+	const weigh = async () => {
+		for (const s in SETS) {
+			let n = 0;
+			for (const x of [...SETS[s][0], ...mine(s, P.lang), code(s, P.lang)]) if (!await kept(x[0])) n += x[1];
+			lacks[s] = Math.ceil(n / 1e6);
+		}
+	};
 	// Іншу мову качаємо ще до перезавантаження (v286): раніше сторінка відкривалась наново, за 5 секунд не дочікувалась мережі
 	// й мовчки лишалась старою мовою. P.part — скільки вже є, у відсотках; P.took — '', 'load', 'done' чи 'fail' (scripts/lang.gd).
 	P.part = 0;
 	P.took = '';
-	P.take = async (l) => {
+	P.take = (l) => bring([code(P.style, l)]);
+	P.take_style = (s) => bring([...SETS[s][0], code(s, P.lang)]);          // код останнім: він на телефоні — отже, до меню є все. Решту докачає меню
+	async function bring(list) {
 		if (P.took === 'load') return;
 		P.took = 'load';
 		P.part = 0;
-		const [name, size] = CODE[l], stop = new AbortController();
+		const stop = new AbortController();
 		let idle = 0;
 		const watch = () => { clearTimeout(idle); idle = setTimeout(() => stop.abort(), 25000); };          // стільки тиші — це вже обрив
 		try {
-			if (!await kept(name)) {
+			const need = [];
+			for (const x of list) if (!await kept(x[0])) need.push(x);
+			const all = need.reduce((s, x) => s + x[1], 0);
+			let past = 0;
+			for (const [name, size] of need) {
 				watch();
 				const r = await get(name, { signal: stop.signal });
 				if (r.status === 404) { P.took = 'done'; return; }          // на сайті вже новіша версія: її сторінка знає свою назву файла
@@ -150,10 +173,11 @@ body {
 					if (q.done) break;
 					out.set(q.value, at);
 					at += q.value.length;
-					P.part = Math.floor(100 * at / size);
+					P.part = Math.floor(100 * (past + at) / all);
 					watch();
 				}
 				if (at !== size) throw new Error('short');
+				past += size;
 				for (let k = 0; k < 10 && !await kept(name); k++) await new Promise((ok) => setTimeout(ok, 200));          // помічник кладе файл на телефон сам
 				if (window.caches && !await kept(name)) await caches.open('popelyshche').then((c) => c.put(new URL(name, location.href).href, new Response(out))).catch(() => null);
 			}
@@ -163,7 +187,7 @@ body {
 		} finally {
 			clearTimeout(idle);
 		}
-	};
+	}
 	function face(l) {          // назва сторінки, іконка на екрані телефона, заставка й напис «поверніть телефон»
 		const f = FACE[l], at = (q) => document.querySelector(q);
 		P.lang = l;
@@ -175,18 +199,24 @@ body {
 		if (at('#status-splash')) at('#status-splash').src = f.splash;
 	}
 	face(P.chosen() || P.phone());
-	async function pick() {          // без мережі беремо ту мову, що вже на телефоні
-		const want = P.lang, there = () => Promise.race([
-			get(CODE[want][0], { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false), new Promise((ok) => setTimeout(() => ok(false), P.chosen() === want ? 25000 : 5000))]);          // мову вибрав гравець: чекаємо довше
-		if (await kept(CODE[want][0])) return;
-		for (const l of Object.keys(CODE)) if (l !== want && await kept(CODE[l][0])) { if (!await there()) face(l); return; }
+	async function pick() {          // без мережі беремо ту мову й той стиль, що вже на телефоні
+		const want = P.lang, style = P.style, first = code(style, want)[0], patient = P.chosen() === want || style !== 'new';          // вибрав гравець: чекаємо довше
+		const there = () => Promise.race([
+			get(first, { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false), new Promise((ok) => setTimeout(() => ok(false), patient ? 25000 : 5000))]);
+		if (await kept(first)) return;
+		for (const s of [style, ...Object.keys(SETS).filter((x) => x !== style)]) for (const l of [want, ...Object.keys(CODE).filter((x) => x !== want)]) {
+			if (!await kept(code(s, l)[0])) continue;
+			if (!await there()) { P.style = s; if (l !== want) face(l); }
+			return;
+		}
 	}
 
 	P.before = async function (engine) {
 		await helper;
 		await pick();
-		P.code = CODE[P.lang][0];
-		const MORE = ALL.filter((x) => !x[0].startsWith('swap-') || x[0].startsWith('swap-' + P.lang + '-'));          // малюнки з написами: лише своєї мови
+		P.code = code(P.style, P.lang)[0];
+		const FIRST = SETS[P.style][0], MORE = mine(P.style, P.lang);
+		weigh().catch(() => null);
 		const have = await Promise.all(MORE.map((x) => kept(x[0])));
 		const lack = MORE.reduce((s, x, i) => s + (have[i] ? 0 : x[1]), 0);
 		const now = FIRST.concat(MORE.filter((x, i) => lack < SMALL || (have[i] && x[0].startsWith('places-'))));          // є на телефоні: меню відкриється одразу там, де герой
@@ -298,8 +328,8 @@ body {
 			if (b.some((v, i) => v !== bytes[at + i])) { delete disk[x[0]]; throw new Error('disk'); }
 		}
 	}
-	async function weed() {          // частини колишніх версій
-		const keep = new Set(FIRST.concat(ALL).map((x) => x[0]));
+	async function weed() {          // частини колишніх версій та іншого стилю: той лишається у сховку помічника
+		const keep = new Set(SETS[P.style][0].concat(SETS[P.style][1]).map((x) => x[0]));
 		const all = await ask((await store('readonly')).getAllKeys());
 		const s = await store('readwrite');
 		for (const k of all) if (!keep.has(k)) s.delete(k);
@@ -329,13 +359,14 @@ body {
 		}
 		for (const x of early) await move(x, true).catch(() => null);
 		if (ok) weed().catch(() => null);
-		['index.js', 'index.audio.worklet.js', 'page?v=361'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
+		weigh().catch(() => null);
+		['index.js', 'index.audio.worklet.js', 'page?v=362'].forEach((n) => fetch(n).catch(() => null));          // решта збірки теж лягає на телефон
 	};
 }());
 		</script>
 		<script src="index.js?v=10aea28d1e"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-84bdd9fe71.pck","experimentalVK":true,"fileSizes":{"code-84bdd9fe71.pck":10532736,"code-en-da777c4ce7.pck":11741632,"start-look-8536533c70.pck":4095680,"start-sound-382a418a15.pck":842400,"cave-d32ea40058.pck":927488,"foes-376f8e8e60.pck":14365056,"hero-5fe43ef7d1.pck":69559520,"horse-42fe731741.pck":368608,"items-266ed3f610.pck":3509696,"levels-571443d428.pck":3714752,"music-8460002f2f.pck":4105056,"places-2850c4a182.pck":14762784,"ride-e62a613600.pck":5255136,"runs-b7f46bad9f.pck":597408,"sfx-f6c5bbd1fc.pck":15001088,"ui-504d1c4398.pck":3492256,"world-1b06416157.pck":42969216,"swap-en-5182fb6485.pck":8763520,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","mainPack":"code-e931bc20d5.pck","experimentalVK":true,"fileSizes":{"start-look-05c9e3bd4b.pck":4151648,"start-sound-382a418a15.pck":842400,"cave-6d1dd05bb4.pck":1147392,"foes-92bffb4990.pck":16410080,"hero-06349b5c7e.pck":76732160,"horse-502211acea.pck":437088,"items-ff25ad74b9.pck":3726208,"levels-e74d38a469.pck":3395200,"music-8460002f2f.pck":4105056,"places-bb41b7f32f.pck":13610816,"ride-45b7c19be2.pck":5000608,"runs-72f48b61ff.pck":554400,"sfx-f6c5bbd1fc.pck":15001088,"ui-6e7f11560f.pck":5018560,"world-5e1d756dcd.pck":41734336,"swap-en-73ab9e8247.pck":10836256,"code-e931bc20d5.pck":10632064,"code-en-591881cf15.pck":11798208,"start-look-11d387d2e9.pck":4040224,"cave-d32ea40058.pck":927488,"foes-bae51b2dcb.pck":16091840,"hero-2578219ad4.pck":73895200,"horse-42fe731741.pck":368608,"items-eded30a5b0.pck":4523072,"levels-571443d428.pck":3714752,"places-2850c4a182.pck":14762784,"ride-e62a613600.pck":5255136,"runs-b7f46bad9f.pck":597408,"ui-95b2a35a02.pck":4778752,"world-7fb72aa22b.pck":42028928,"swap-en-3ffb80df77.pck":7782880,"code-8afd54bd15.pck":10624512,"code-en-589f2f95b4.pck":11835648,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
